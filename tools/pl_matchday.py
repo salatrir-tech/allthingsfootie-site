@@ -209,11 +209,21 @@ def _article_meta(path):
             (dt.group(1) if dt else None))
 
 
+def _article_rank(p):
+    try:
+        s = open(p, encoding="utf-8").read()
+    except OSError:
+        return 50
+    m = re.search(r'<meta name="rank" content="(\d+)"', s)
+    return int(m.group(1)) if m else 50
+
+
 def update_home_news(site, outdir, read_date):
     """Rewrite the Latest news window on the home page from the newest published articles.
 
-    The stamp is the date of the newest item, never today's date, so an empty day
-    shows older items with their real dates instead of a fresh-looking stale window.
+    Order: newest date first, then the item's editorial rank (meta rank, low first),
+    then file name. The stamp is the date of the newest item, never today's date, so an
+    empty day shows older items with their real dates instead of a stale window.
     """
     art_dir = os.path.join(outdir, "articles")
     if not os.path.isdir(art_dir):
@@ -226,9 +236,11 @@ def update_home_news(site, outdir, read_date):
         title, desc, dt = _article_meta(p)
         if not dt:
             dt = datetime.fromtimestamp(os.path.getmtime(p), timezone.utc).strftime("%Y-%m-%d")
-        items.append((dt, title, desc, f"/articles/{f}"))
-    items.sort(key=lambda x: (x[0], x[3]), reverse=True)
-    top = items[:4]
+        items.append((dt, _article_rank(p), title, desc, f"/articles/{f}"))
+    items.sort(key=lambda x: x[4], reverse=True)
+    items.sort(key=lambda x: x[1])
+    items.sort(key=lambda x: x[0], reverse=True)
+    top = items[:5]
     if not top:
         return
     stamp = top[0][0]
@@ -236,17 +248,17 @@ def update_home_news(site, outdir, read_date):
         f'  <li><time datetime="{d}">{_pretty_date(d)}</time>'
         f'<a href="{u}">{esc(t)}</a>'
         + (f'<span class="news-sum">{esc(s)}</span>' if s else "")
-        + "</li>" for d, t, s, u in top)
+        + "</li>" for d, r, t, s, u in top)
     block = (f'<p class="news-stamp">Latest published: <time datetime="{stamp}">{_pretty_date(stamp)}</time></p>\n'
              f'<ul class="news-list">\n{rows}\n</ul>')
     home = os.path.join(outdir, "index.html")
     if not os.path.isfile(home):
         return
     s = open(home, encoding="utf-8").read()
-    new, n = re.subn(r"(<!-- news:start -->).*?(<!-- news:end -->)",
-                     lambda m: m.group(1) + "\n" + block + "\n" + m.group(2), s, flags=re.S)
+    new_s, n = re.subn(r"(<!-- news:start -->).*?(<!-- news:end -->)",
+                       lambda m: m.group(1) + "\n" + block + "\n" + m.group(2), s, flags=re.S)
     if n:
-        open(home, "w", encoding="utf-8").write(new)
+        open(home, "w", encoding="utf-8").write(new_s)
 
 
 def update_index_and_sitemap(site, outdir, read_date):
