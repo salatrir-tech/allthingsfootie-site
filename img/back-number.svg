@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Illustration: the back of a shirt with the number nine printed on it, standing for shirt numbers">
+<rect width="640" height="360" fill="#faf3f4"/>
+<rect x="14" y="14" width="612" height="332" rx="18" fill="none" stroke="#141821" stroke-width="2" opacity="0.16"/>
+<g transform="translate(320,190) scale(1.35)"><path d="M-46 -70 L-70 -60 L-104 -30 L-78 -4 L-64 -16 L-64 66 Q-64 76 -54 76 L54 76 Q64 76 64 66 L64 -16 L78 -4 L104 -30 L70 -60 L46 -70 L0 -40 Z" fill="#ffffff" stroke="#141821" stroke-width="6" stroke-linejoin="round"/><path d="M-20 -66 L0 -44 L20 -66" fill="none" stroke="#141821" stroke-width="4.800000000000001" stroke-linecap="round"/></g><text x="320" y="232" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="120" fill="#8c1c2b">9</text><text x="320" y="66" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#141821" opacity="0.7">THE NUMBER ON THE BACK</text>
+</svg>
