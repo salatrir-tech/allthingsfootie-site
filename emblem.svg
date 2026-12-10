@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="All Things Footie emblem">
+<rect x="1.5" y="1.5" width="45" height="45" rx="11" fill="#141821"/>
+<circle cx="24" cy="24" r="11.5" fill="#faf3f4"/>
+<path d="M24 12.5 L24 24 L33.5 30.2" fill="none" stroke="#8c1c2b" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M24 24 L14.5 30.2" fill="none" stroke="#8c1c2b" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="24" cy="24" r="2.6" fill="#8c1c2b"/>
+</svg>
